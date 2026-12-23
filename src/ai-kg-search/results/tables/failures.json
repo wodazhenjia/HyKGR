@@ -1,0 +1,215 @@
+{
+ "total_runs": 2314,
+ "per_method_fail_rate": {
+  "bfs": {
+   "runs": 178,
+   "fails": 17,
+   "rate": 0.0955
+  },
+  "dfs_random": {
+   "runs": 178,
+   "fails": 44,
+   "rate": 0.2472
+  },
+  "astar_uniform": {
+   "runs": 178,
+   "fails": 11,
+   "rate": 0.0618
+  },
+  "astar_hand": {
+   "runs": 178,
+   "fails": 11,
+   "rate": 0.0618
+  },
+  "astar_ga": {
+   "runs": 178,
+   "fails": 0,
+   "rate": 0.0
+  },
+  "astar_ga_llm": {
+   "runs": 178,
+   "fails": 0,
+   "rate": 0.0
+  },
+  "astar_full": {
+   "runs": 178,
+   "fails": 0,
+   "rate": 0.0
+  },
+  "mcts": {
+   "runs": 178,
+   "fails": 0,
+   "rate": 0.0
+  },
+  "mcts_llm": {
+   "runs": 178,
+   "fails": 0,
+   "rate": 0.0
+  },
+  "mcts_full": {
+   "runs": 178,
+   "fails": 0,
+   "rate": 0.0
+  },
+  "astar_ga_noanchor": {
+   "runs": 178,
+   "fails": 17,
+   "rate": 0.0955
+  },
+  "astar_full_noanchor": {
+   "runs": 178,
+   "fails": 0,
+   "rate": 0.0
+  },
+  "astar_llm_only": {
+   "runs": 178,
+   "fails": 14,
+   "rate": 0.0787
+  }
+ },
+ "by_type": {
+  "bfs|F1_预算耗尽": 17,
+  "F1_预算耗尽": 114,
+  "tmpl|bfs|T8_cited_author_country": 13,
+  "tmpl|bfs|T9_venue_two_up": 1,
+  "tmpl|bfs|T10_field_three_up": 3,
+  "dfs_random|F1_预算耗尽": 44,
+  "tmpl|dfs_random|T2_venue_field": 2,
+  "tmpl|dfs_random|T4_author_country": 8,
+  "tmpl|dfs_random|T5_venue_field_parent": 4,
+  "tmpl|dfs_random|T7_cited_venue_field": 7,
+  "tmpl|dfs_random|T8_cited_author_country": 16,
+  "tmpl|dfs_random|T9_venue_two_up": 6,
+  "tmpl|dfs_random|T10_field_three_up": 1,
+  "astar_uniform|F1_预算耗尽": 11,
+  "tmpl|astar_uniform|T8_cited_author_country": 11,
+  "astar_hand|F1_预算耗尽": 11,
+  "tmpl|astar_hand|T8_cited_author_country": 11,
+  "astar_ga_noanchor|F1_预算耗尽": 17,
+  "tmpl|astar_ga_noanchor|T8_cited_author_country": 13,
+  "tmpl|astar_ga_noanchor|T9_venue_two_up": 1,
+  "tmpl|astar_ga_noanchor|T10_field_three_up": 3,
+  "astar_llm_only|F1_预算耗尽": 14,
+  "tmpl|astar_llm_only|T8_cited_author_country": 11,
+  "tmpl|astar_llm_only|T9_venue_two_up": 1,
+  "tmpl|astar_llm_only|T10_field_three_up": 2
+ },
+ "examples": {
+  "F1_预算耗尽": [
+   {
+    "method": "bfs",
+    "qid": 913,
+    "question": "论文《Focal Loss for Dense Object Detection》引用的论文《Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks》的作者 Kaiming He 所在机构位于哪个国家？",
+    "gold": "美国",
+    "pred": null,
+    "expansions": 120,
+    "steps": 0,
+    "gold_path": [
+     "Focal Loss for Dense Object Detection",
+     "Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks",
+     "Kaiming He",
+     "Meta (United States)",
+     "美国"
+    ],
+    "hops": 4,
+    "template": "T8_cited_author_country",
+    "budget_hit": true
+   },
+   {
+    "method": "bfs",
+    "qid": 914,
+    "question": "论文《Focal Loss for Dense Object Detection》引用的论文《Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks》的作者 Kaiming He 所在机构位于哪个国家？",
+    "gold": "美国",
+    "pred": null,
+    "expansions": 120,
+    "steps": 0,
+    "gold_path": [
+     "Focal Loss for Dense Object Detection",
+     "Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks",
+     "Kaiming He",
+     "Microsoft (United States)",
+     "美国"
+    ],
+    "hops": 4,
+    "template": "T8_cited_author_country",
+    "budget_hit": true
+   },
+   {
+    "method": "bfs",
+    "qid": 916,
+    "question": "论文《Focal Loss for Dense Object Detection》引用的论文《Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks》的作者 Ross Girshick 所在机构位于哪个国家？",
+    "gold": "美国",
+    "pred": null,
+    "expansions": 120,
+    "steps": 0,
+    "gold_path": [
+     "Focal Loss for Dense Object Detection",
+     "Faster R-CNN: Towards Real-Time Object Detection with Region Proposal Networks",
+     "Ross Girshick",
+     "University of California, Berkeley",
+     "美国"
+    ],
+    "hops": 4,
+    "template": "T8_cited_author_country",
+    "budget_hit": true
+   },
+   {
+    "method": "bfs",
+    "qid": 921,
+    "question": "论文《Focal Loss for Dense Object Detection》引用的论文《You Only Look Once: Unified, Real-Time Object Detection》的作者 Ross Girshick 所在机构位于哪个国家？",
+    "gold": "美国",
+    "pred": null,
+    "expansions": 120,
+    "steps": 0,
+    "gold_path": [
+     "Focal Loss for Dense Object Detection",
+     "You Only Look Once: Unified, Real-Time Object Detection",
+     "Ross Girshick",
+     "University of California, Berkeley",
+     "美国"
+    ],
+    "hops": 4,
+    "template": "T8_cited_author_country",
+    "budget_hit": true
+   },
+   {
+    "method": "bfs",
+    "qid": 923,
+    "question": "论文《Focal Loss for Dense Object Detection》引用的论文《You Only Look Once: Unified, Real-Time Object Detection》的作者 Ali Farhadi 所在机构位于哪个国家？",
+    "gold": "美国",
+    "pred": null,
+    "expansions": 120,
+    "steps": 0,
+    "gold_path": [
+     "Focal Loss for Dense Object Detection",
+     "You Only Look Once: Unified, Real-Time Object Detection",
+     "Ali Farhadi",
+     "Allen Institute for Artificial Intelligence",
+     "美国"
+    ],
+    "hops": 4,
+    "template": "T8_cited_author_country",
+    "budget_hit": true
+   },
+   {
+    "method": "bfs",
+    "qid": 929,
+    "question": "论文《Focal Loss for Dense Object Detection》引用的论文《Microsoft COCO: Common Objects in Context》的作者 Piotr Dollár 所在机构位于哪个国家？",
+    "gold": "美国",
+    "pred": null,
+    "expansions": 120,
+    "steps": 0,
+    "gold_path": [
+     "Focal Loss for Dense Object Detection",
+     "Microsoft COCO: Common Objects in Context",
+     "Piotr Dollár",
+     "Microsoft (United States)",
+     "美国"
+    ],
+    "hops": 4,
+    "template": "T8_cited_author_country",
+    "budget_hit": true
+   }
+  ]
+ }
+}

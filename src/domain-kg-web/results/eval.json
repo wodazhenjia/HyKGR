@@ -1,0 +1,379 @@
+{
+  "generatedAt": "2026-10-12T04:02:25.150Z",
+  "env": {
+    "node": "v24.15.0",
+    "platform": "win32 x64",
+    "cpus": 16,
+    "cpuModel": "AMD Ryzen 7 8845H w/ Radeon 780M Graphics",
+    "totalMemGB": 27.75,
+    "osVersion": "Windows_NT 10.0.26200"
+  },
+  "knowledge": {
+    "buildMs": 1.43,
+    "nodes": 181,
+    "edges": 233,
+    "entityTypes": 17,
+    "relationTypes": 17,
+    "rules": 18,
+    "rulesByCategory": [
+      {
+        "category": "G1 征兆→缺陷",
+        "count": 11
+      },
+      {
+        "category": "G2 缺陷→原因→措施",
+        "count": 2
+      },
+      {
+        "category": "G3 定级与校验",
+        "count": 2
+      },
+      {
+        "category": "G4 模型自检",
+        "count": 3
+      }
+    ],
+    "rdfTriples": 987
+  },
+  "inference": {
+    "rounds": 4,
+    "ruleFirings": 50,
+    "derivedFacts": 68,
+    "timeMs": 7.38,
+    "avgMs": 9.31,
+    "edgesBefore": 233,
+    "edgesAfter": 279,
+    "growthPercent": 19.7,
+    "conclusions": 42
+  },
+  "deviceCases": [
+    {
+      "id": "T01",
+      "device": "2号主变",
+      "expected": "高能放电兼过热",
+      "level": "危急缺陷",
+      "source": "DGA三比值(乙炔12.4μL/L)",
+      "predicted": [
+        "油中乙炔含量异常",
+        "套管破损或严重污秽",
+        "变压器油温异常升高",
+        "高能放电兼过热"
+      ],
+      "hit": true,
+      "queryMs": 0.056
+    },
+    {
+      "id": "T02",
+      "device": "101断路器",
+      "expected": "SF6气体压力低",
+      "level": "严重缺陷",
+      "source": "SF6压力0.52MPa<告警0.55",
+      "predicted": [
+        "机构卡涩/拒动",
+        "SF6气体压力低"
+      ],
+      "hit": true,
+      "queryMs": 0.008
+    },
+    {
+      "id": "T03",
+      "device": "101断路器",
+      "expected": "机构卡涩/拒动",
+      "level": "危急缺陷",
+      "source": "分闸时间62ms>标准45ms×1.15",
+      "predicted": [
+        "机构卡涩/拒动",
+        "SF6气体压力低"
+      ],
+      "hit": true,
+      "queryMs": 0.004
+    },
+    {
+      "id": "T04",
+      "device": "102隔离开关",
+      "expected": "触头及导电回路过热",
+      "level": "危急缺陷",
+      "source": "红外温升72K>60K",
+      "predicted": [
+        "触头及导电回路过热",
+        "隔离开关传动机构锈蚀"
+      ],
+      "hit": true,
+      "queryMs": 0.004
+    },
+    {
+      "id": "T05",
+      "device": "102隔离开关",
+      "expected": "隔离开关传动机构锈蚀",
+      "level": "一般缺陷",
+      "source": "机构状态=锈蚀",
+      "predicted": [
+        "触头及导电回路过热",
+        "隔离开关传动机构锈蚀"
+      ],
+      "hit": true,
+      "queryMs": 0.006
+    },
+    {
+      "id": "T06",
+      "device": "110kV GIS间隔",
+      "expected": "GIS局部放电异常",
+      "level": "严重缺陷",
+      "source": "特高频局放68dBm>50",
+      "predicted": [
+        "GIS局部放电异常",
+        "SF6气体压力低"
+      ],
+      "hit": true,
+      "queryMs": 0.012
+    },
+    {
+      "id": "T07",
+      "device": "110kV GIS间隔",
+      "expected": "SF6气体压力低",
+      "level": "严重缺陷",
+      "source": "SF6压力0.44MPa<告警0.45",
+      "predicted": [
+        "GIS局部放电异常",
+        "SF6气体压力低"
+      ],
+      "hit": true,
+      "queryMs": 0.006
+    },
+    {
+      "id": "T08",
+      "device": "2号主变",
+      "expected": "套管破损或严重污秽",
+      "level": "危急缺陷",
+      "source": "套管状态异常/外观破损",
+      "predicted": [
+        "油中乙炔含量异常",
+        "套管破损或严重污秽",
+        "变压器油温异常升高",
+        "高能放电兼过热"
+      ],
+      "hit": true,
+      "queryMs": 0.009
+    },
+    {
+      "id": "T09",
+      "device": "2号主变",
+      "expected": "变压器油温异常升高",
+      "level": "严重缺陷",
+      "source": "油温86℃>告警85℃",
+      "predicted": [
+        "油中乙炔含量异常",
+        "套管破损或严重污秽",
+        "变压器油温异常升高",
+        "高能放电兼过热"
+      ],
+      "hit": true,
+      "queryMs": 0.02
+    },
+    {
+      "id": "T10",
+      "device": "2号主变",
+      "expected": "高能放电兼过热",
+      "level": "危急缺陷",
+      "source": "三比值结论与特征气体辅助判据竞争，按严重度保留",
+      "predicted": [
+        "油中乙炔含量异常",
+        "套管破损或严重污秽",
+        "变压器油温异常升高",
+        "高能放电兼过热"
+      ],
+      "hit": true,
+      "queryMs": 0.007
+    }
+  ],
+  "deviceAccuracy": 100,
+  "dgaCases": [
+    {
+      "id": "D01",
+      "gases": {
+        "氢气": 168,
+        "甲烷": 92,
+        "乙炔": 12.4,
+        "乙烯": 66,
+        "乙烷": 21
+      },
+      "expectCode": "1 1 2",
+      "expectFault": "高能放电兼过热",
+      "gotCode": "1 1 2",
+      "gotFault": "高能放电兼过热",
+      "gotLevel": "危急缺陷",
+      "hitCode": true,
+      "hitFault": true,
+      "ms": 0.025
+    },
+    {
+      "id": "D02",
+      "gases": {
+        "氢气": 40,
+        "甲烷": 200,
+        "乙炔": 0.5,
+        "乙烯": 30,
+        "乙烷": 15
+      },
+      "expectCode": "0 2 1",
+      "expectFault": "中温过热(150~300℃)",
+      "gotCode": "0 2 1",
+      "gotFault": "中温过热(150~300℃)",
+      "gotLevel": "严重缺陷",
+      "hitCode": true,
+      "hitFault": true,
+      "ms": 0.005
+    },
+    {
+      "id": "D03",
+      "gases": {
+        "氢气": 60,
+        "甲烷": 130,
+        "乙炔": 1.2,
+        "乙烯": 320,
+        "乙烷": 70
+      },
+      "expectCode": "0 2 2",
+      "expectFault": "高温过热(>300℃)",
+      "gotCode": "0 2 2",
+      "gotFault": "高温过热(>300℃)（含气量条件不满足，待定）",
+      "gotLevel": "待定",
+      "hitCode": true,
+      "hitFault": true,
+      "ms": 0.004
+    },
+    {
+      "id": "D04",
+      "gases": {
+        "氢气": 210,
+        "甲烷": 45,
+        "乙炔": 0.3,
+        "乙烯": 28,
+        "乙烷": 12
+      },
+      "expectCode": "0 1 1",
+      "expectFault": "中温过热(150~300℃)",
+      "gotCode": "0 1 1",
+      "gotFault": "中温过热(150~300℃)（含气量条件不满足，待定）",
+      "gotLevel": "待定",
+      "hitCode": true,
+      "hitFault": true,
+      "ms": 0.004
+    },
+    {
+      "id": "D05",
+      "gases": {
+        "氢气": 12,
+        "甲烷": 0.8,
+        "乙炔": 0.1,
+        "乙烯": 1.5,
+        "乙烷": 2
+      },
+      "expectCode": "0 0 0",
+      "expectFault": "无故障",
+      "gotCode": "0 0 0",
+      "gotFault": "无故障",
+      "gotLevel": "一般缺陷",
+      "hitCode": true,
+      "hitFault": true,
+      "ms": 0.004
+    }
+  ],
+  "dgaCodeAccuracy": 100,
+  "dgaFaultAccuracy": 100,
+  "pathCases": [
+    {
+      "id": "P1",
+      "from": "2号主变",
+      "rels": [
+        "包含部件"
+      ],
+      "min": 1,
+      "max": 1,
+      "results": 7,
+      "ms": 0.0118
+    },
+    {
+      "id": "P2",
+      "from": "2号主变",
+      "rels": [
+        "存在缺陷",
+        "可能原因"
+      ],
+      "min": 2,
+      "max": 2,
+      "results": 6,
+      "ms": 0.0074
+    },
+    {
+      "id": "P3",
+      "from": "2号主变",
+      "rels": [
+        "存在缺陷",
+        "可能原因",
+        "处置措施"
+      ],
+      "min": 3,
+      "max": 3,
+      "results": 6,
+      "ms": 0.006
+    },
+    {
+      "id": "P4",
+      "from": "110kV GIS间隔",
+      "rels": [
+        "存在缺陷",
+        "可能原因",
+        "处置措施"
+      ],
+      "min": 3,
+      "max": 3,
+      "results": 6,
+      "ms": 0.0049
+    }
+  ],
+  "queryCost": [
+    {
+      "method": "一跳邻接查询（包含部件）",
+      "ms": 0.0035
+    },
+    {
+      "method": "三跳路径查询（缺陷→原因→措施）",
+      "ms": 0.0028
+    },
+    {
+      "method": "模式查询（变量化三元组）",
+      "ms": 0.0418
+    },
+    {
+      "method": "前向链规则推理（全库）",
+      "ms": 8.35
+    },
+    {
+      "method": "RDF 三元组转换+公理物化",
+      "ms": 6.98
+    }
+  ],
+  "consistency": {
+    "checkedNodes": 181,
+    "checkedEdges": 173,
+    "axioms": 14,
+    "issues": 0,
+    "passed": true
+  },
+  "whatIf": {
+    "scenario": {
+      "device": "2号主变",
+      "part": "变压器本体",
+      "prop": "油温",
+      "value": 95
+    },
+    "addedFacts": 0,
+    "newDefects": []
+  },
+  "explainability": {
+    "rulesWithTrace": 18,
+    "conclusionsTraceable": 42,
+    "sampleConclusion": "【三比值法判定】设备 「2号主变」：C2H2/C2H4=「0.1879」(编码「1」)、CH4/H2=「0.5476」(编码「1」)、C2H4/C2H6=「3.1429」(编码「2」) → 三比值编码 「1 1 2」 → 故障类型“「高能放电兼过热」”，缺陷等级“「危急缺陷」”。「电弧放电与热性故障并存」"
+  }
+}

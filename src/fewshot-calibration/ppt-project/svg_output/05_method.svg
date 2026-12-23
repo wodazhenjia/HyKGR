@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     data-pptx-page-role="content"
+     font-family="Microsoft YaHei, Arial, sans-serif">
+  <defs>
+    <marker id="arrowink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <polygon points="0,0 10,5 0,10" fill="#14181C"/>
+    </marker>
+    <marker id="arrowdash" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <polygon points="0,0 10,5 0,10" fill="#0E6E6E"/>
+    </marker>
+  </defs>
+
+  <rect id="p05-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FAFAF8"/>
+
+  <g id="p05-header" data-pptx-bounds="64 96 1152 92">
+    <text x="64" y="136" font-size="40" fill="#14181C">先校准均值方差，再让原型跟着 query 走</text>
+    <text x="64" y="178" font-size="24" fill="#5A6067">FMC 治一阶统计量；仿射头用 CORAL 对齐二阶；PAU 在测试期修正原型</text>
+  </g>
+
+  <g id="p05-pipeline" data-pptx-bounds="64 210 1152 120">
+    <rect x="64" y="230" width="190" height="80" fill="#E9E9E3"/>
+    <text x="159" y="266" font-size="18" fill="#14181C" text-anchor="middle">support</text>
+    <text x="159" y="292" font-size="15" fill="#5A6067" text-anchor="middle">5-way 5-shot</text>
+
+    <line x1="254" y1="270" x2="300" y2="270" stroke="#14181C" stroke-width="2" marker-end="url(#arrowink)"/>
+
+    <rect x="304" y="230" width="190" height="80" fill="#E9E9E3"/>
+    <text x="399" y="266" font-size="18" fill="#14181C" text-anchor="middle">FMC 标准化</text>
+    <text x="399" y="292" font-size="15" fill="#5A6067" text-anchor="middle">逐维均值 / 方差</text>
+
+    <line x1="494" y1="270" x2="540" y2="270" stroke="#14181C" stroke-width="2" marker-end="url(#arrowink)"/>
+
+    <rect x="544" y="230" width="190" height="80" fill="#E9E9E3"/>
+    <text x="639" y="266" font-size="18" fill="#14181C" text-anchor="middle">学习仿射</text>
+    <text x="639" y="292" font-size="15" fill="#5A6067" text-anchor="middle">640 参数</text>
+
+    <line x1="734" y1="270" x2="780" y2="270" stroke="#14181C" stroke-width="2" marker-end="url(#arrowink)"/>
+
+    <rect x="784" y="230" width="190" height="80" fill="#14181C"/>
+    <text x="879" y="266" font-size="18" fill="#FAFAF8" text-anchor="middle">类均值原型</text>
+    <text x="879" y="292" font-size="15" fill="#B9BEC4" text-anchor="middle">被 PAU 更新</text>
+
+    <line x1="974" y1="270" x2="1020" y2="270" stroke="#14181C" stroke-width="2" marker-end="url(#arrowink)"/>
+
+    <rect x="1024" y="230" width="192" height="80" fill="#E9E9E3"/>
+    <text x="1120" y="266" font-size="18" fill="#14181C" text-anchor="middle">余弦分类</text>
+    <text x="1120" y="292" font-size="15" fill="#5A6067" text-anchor="middle">5-way 输出</text>
+  </g>
+
+  <g id="p05-query" data-pptx-bounds="544 340 400 160">
+    <rect x="544" y="392" width="400" height="76" fill="#FAFAF8" stroke="#0E6E6E" stroke-width="1.5" stroke-dasharray="6,4"/>
+    <text x="576" y="424" font-size="18" fill="#0E6E6E">query 集</text>
+    <text x="576" y="452" font-size="15" fill="#5A6067">参与 CORAL 对齐与 PAU 软分配</text>
+
+    <line x1="639" y1="392" x2="639" y2="318" stroke="#0E6E6E" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrowdash)"/>
+    <line x1="879" y1="392" x2="879" y2="318" stroke="#0E6E6E" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrowdash)"/>
+
+    <text x="652" y="366" font-size="15" fill="#0E6E6E">CORAL</text>
+    <text x="892" y="366" font-size="15" fill="#0E6E6E">PAU</text>
+  </g>
+
+  <g id="p05-loss" data-pptx-bounds="64 520 1152 90">
+    <line x1="64" y1="528" x2="1216" y2="528" stroke="#D5D5CE" stroke-width="1"/>
+    <text x="64" y="570" font-size="24" font-family="Consolas, Microsoft YaHei, monospace" fill="#14181C">L = CE + λ1 · CORAL(support, query) + λ2 · 类内紧致</text>
+    <text x="64" y="600" font-size="18" fill="#5A6067">两个正则只在训练校准头时生效；测试期只用 FMC 与 PAU。</text>
+  </g>
+
+  <g id="p05-foot" data-pptx-bounds="64 640 1152 44">
+    <line x1="64" y1="640" x2="1216" y2="640" stroke="#D5D5CE" stroke-width="1"/>
+    <text x="64" y="672" font-size="15" fill="#5A6067">参数总量 2.03 M；校准头 640 参数，可在缓存特征上 40 秒训完</text>
+    <text x="1216" y="672" font-size="15" fill="#5A6067" text-anchor="end">05</text>
+  </g>
+</svg>

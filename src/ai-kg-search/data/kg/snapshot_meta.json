@@ -1,0 +1,35 @@
+{
+ "created_at": "2026-11-09 21:06:08",
+ "source": "OpenAlex Works API; concepts: machine learning, deep learning, natural language processing, computer vision, reinforcement learning",
+ "n_nodes": 1242,
+ "n_edges": 6174,
+ "node_types": {
+  "Paper": 420,
+  "Author": 612,
+  "Institution": 90,
+  "Venue": 21,
+  "Topic": 82,
+  "Country": 17
+ },
+ "relations": {
+  "subfield_of": 81,
+  "located_in": 90,
+  "authored_by": 1247,
+  "published_in": 282,
+  "belongs_to_field": 1154,
+  "cites": 2698,
+  "affiliated_with": 586,
+  "covers": 36
+ },
+ "isolated_nodes": 0,
+ "avg_out_degree": 4.971,
+ "max_out_degree": 67,
+ "avg_paper_out_degree": 12.81,
+ "homonym_author_names": 1,
+ "taxonomy_nodes": 82,
+ "taxonomy_depth": 4,
+ "derived_relations": [
+  "subfield_of（人工校订本体）",
+  "covers（会议主题多数派统计派生）"
+ ]
+}

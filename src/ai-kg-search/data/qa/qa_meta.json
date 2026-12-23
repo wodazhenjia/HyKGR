@@ -1,0 +1,31 @@
+{
+ "n": 886,
+ "hops": {
+  "2": 270,
+  "3": 360,
+  "4": 256
+ },
+ "templates": {
+  "T1_author_inst": 90,
+  "T2_venue_field": 90,
+  "T3_field_parent": 90,
+  "T4_author_country": 90,
+  "T5_venue_field_parent": 90,
+  "T6_field_two_up": 90,
+  "T7_cited_venue_field": 90,
+  "T8_cited_author_country": 90,
+  "T9_venue_two_up": 76,
+  "T10_field_three_up": 90
+ },
+ "avg_answer_set": 2.044,
+ "splits": {
+  "train": 531,
+  "val": 177,
+  "test": 178
+ },
+ "entity_disjoint": {
+  "train": 476,
+  "val": 256,
+  "test": 154
+ }
+}

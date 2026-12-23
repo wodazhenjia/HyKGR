@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>变电设备缺陷诊断知识图谱系统</title>
+<style>
+  :root{
+    --bg:#0e1726; --panel:#152238; --panel2:#1b2b45; --line:#27405f;
+    --txt:#e8f0fb; --dim:#9fb3cd; --acc:#4ea1ff; --ok:#31d0aa; --warn:#ffb648; --bad:#ff6b81;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:14px/1.6 "Microsoft YaHei","Segoe UI",sans-serif;background:var(--bg);color:var(--txt)}
+  header{padding:14px 22px;background:linear-gradient(90deg,#132441,#1d3a63);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+  header h1{font-size:18px;margin:0;font-weight:600}
+  header .tag{font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:10px;padding:2px 10px}
+  nav{display:flex;gap:6px;padding:10px 22px 0;flex-wrap:wrap;background:var(--bg)}
+  nav button{background:var(--panel);color:var(--dim);border:1px solid var(--line);border-radius:8px 8px 0 0;padding:8px 16px;cursor:pointer;font-size:13px}
+  nav button.on{background:var(--panel2);color:var(--txt);border-bottom-color:var(--panel2);font-weight:600}
+  main{padding:16px 22px 40px}
+  .view{display:none} .view.on{display:block}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin-bottom:14px}
+  .card h2{font-size:15px;margin:0 0 10px;color:var(--acc);font-weight:600}
+  .grid{display:grid;gap:12px}
+  .g4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+  .g2{grid-template-columns:1fr 1fr}
+  .kpi{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
+  .kpi b{display:block;font-size:22px;color:var(--ok);font-weight:700}
+  .kpi span{font-size:12px;color:var(--dim)}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+  th{color:var(--acc);font-weight:600;background:#16243c;position:sticky;top:0}
+  tr:hover td{background:#1a2942}
+  code,pre{font-family:Consolas,"Courier New",monospace}
+  pre{background:#0b1526;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;max-height:340px;font-size:12px;white-space:pre-wrap}
+  input,select,textarea,button.btn{background:#0f1c30;border:1px solid var(--line);color:var(--txt);border-radius:7px;padding:7px 10px;font-size:13px;font-family:inherit}
+  textarea{width:100%;min-height:64px;resize:vertical}
+  button.btn{cursor:pointer;background:#1d3a63;border-color:#2d5c96}
+  button.btn:hover{background:#265084}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+  .pill{display:inline-block;font-size:12px;border-radius:20px;padding:1px 10px;border:1px solid var(--line);margin:2px 4px 2px 0}
+  .pill.c1{background:#4a1220;border-color:#8c2740;color:#ffb3c0}
+  .pill.c2{background:#4a3410;border-color:#8c6420;color:#ffd9a0}
+  .pill.c3{background:#123a2e;border-color:#1f6b52;color:#a5f0d8}
+  .muted{color:var(--dim);font-size:12px}
+  .flexline{display:flex;gap:14px;flex-wrap:wrap}
+  #cy{width:100%;height:600px;background:#0b1526;border:1px solid var(--line);border-radius:8px;cursor:grab}
+  .legend span{margin-right:14px;font-size:12px}
+  .dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:middle}
+  .traceItem{border-left:3px solid var(--acc);padding:8px 12px;margin-bottom:8px;background:#131f34;border-radius:0 8px 8px 0;cursor:pointer}
+  .traceItem .h{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .badge{font-size:11px;padding:1px 7px;border-radius:6px;background:#22385c;color:#bcd6f7}
+  .badge.next{background:#1f5c46;color:#a9f0d6}
+  .hidden{display:none}
+  .bar{height:14px;background:#22385c;border-radius:7px;overflow:hidden;display:inline-block;vertical-align:middle}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,#31d0aa,#4ea1ff)}
+</style>
+</head>
+<body>
+<header>
+  <h1>变电设备缺陷诊断知识图谱系统</h1>
+  <span class="tag">属性图 + RDF 三元组 + 产生式规则前向链推理</span>
+  <span class="tag" id="hdrStat">加载中…</span>
+</header>
+<nav>
+  <button class="on" data-v="v-overview">① 系统总览</button>
+  <button data-v="v-graph">② 知识图谱可视化</button>
+  <button data-v="v-infer">③ 推理过程与结论</button>
+  <button data-v="v-dga">④ DGA 三比值判据</button>
+  <button data-v="v-query">⑤ 路径查询</button>
+  <button data-v="v-eval">⑥ 测试与评价</button>
+  <button data-v="v-rules">⑦ 规则库与本体</button>
+</nav>
+<main>
+
+<!-- ===================== 1 总览 ===================== -->
+<section id="v-overview" class="view on">
+  <div class="card">
+    <h2>知识规模与推理性能</h2>
+    <div class="grid g4" id="kpis"></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h2>实体类型分布</h2><table id="tTypes"></table></div>
+    <div class="card"><h2>关系类型分布</h2><table id="tRels"></table></div>
+  </div>
+  <div class="card">
+    <h2>在运设备与推理结论</h2>
+    <table id="tDev"></table>
+  </div>
+  <div class="card">
+    <h2>本体一致性自检（OWL 式公理：定义域 / 值域 / 互斥结论）</h2>
+    <div id="consistency"></div>
+  </div>
+</section>
+
+<!-- ===================== 2 图谱 ===================== -->
+<section id="v-graph" class="view">
+  <div class="card">
+    <h2>知识图谱局部展开（点击节点查看属性与邻居）</h2>
+    <div class="row">
+      <label>中心实体</label>
+      <select id="gRoot"></select>
+      <label>跳数</label>
+      <select id="gHops"><option>1</option><option selected>2</option><option>3</option></select>
+      <button class="btn" id="gLoad">加载子图</button>
+      <button class="btn" id="gAll">显示全图</button>
+      <span class="muted">拖动节点可调整布局；滚轮缩放</span>
+    </div>
+    <div class="legend" id="gLegend"></div>
+    <svg id="cy"></svg>
+  </div>
+  <div class="card" id="gDetail"><h2>实体详情</h2><div class="muted">点击图中节点查看。</div></div>
+</section>
+
+<!-- ===================== 3 推理 ===================== -->
+<section id="v-infer" class="view">
+  <div class="card">
+    <h2>前向链推理过程（按轮次，可点击查看变量绑定）</h2>
+    <div class="row">
+      <label>筛选</label>
+      <select id="tFilter">
+        <option value="">全部规则</option>
+        <option value="G1">G1 征兆→缺陷</option>
+        <option value="G2">G2 缺陷→原因→措施</option>
+        <option value="G3">G3 定级与校验</option>
+        <option value="G4">G4 模型自检</option>
+      </select>
+      <span class="muted" id="tStat"></span>
+    </div>
+    <div id="traces"></div>
+  </div>
+  <div class="card">
+    <h2>设备诊断结论</h2>
+    <table id="tDiag"></table>
+  </div>
+  <div class="card">
+    <h2>What-if 推演：临时修改一个监测值，观察结论变化（推演后自动回滚）</h2>
+    <div class="row">
+      <label>设备</label><select id="wiDevice"></select>
+      <label>部件</label><select id="wiPart"></select>
+      <label>属性</label><input id="wiProp" value="风扇状态" style="width:120px">
+      <label>新值</label><input id="wiValue" value="停运" style="width:100px">
+      <button class="btn" id="wiRun">开始推演</button>
+    </div>
+    <div id="wiOut"></div>
+  </div>
+</section>
+
+<!-- ===================== 4 DGA ===================== -->
+<section id="v-dga" class="view">
+  <div class="card">
+    <h2>油中溶解气体三比值法在线诊断（DL/T 722-2014）</h2>
+    <div class="row">
+      <label>H₂</label><input id="gH2" value="168" style="width:80px">
+      <label>CH₄</label><input id="gCH4" value="92" style="width:80px">
+      <label>C₂H₂</label><input id="gC2H2" value="12.4" style="width:80px">
+      <label>C₂H₄</label><input id="gC2H4" value="66" style="width:80px">
+      <label>C₂H₆</label><input id="gC2H6" value="21" style="width:80px">
+      <button class="btn" id="dgaRun">计算并判定</button>
+      <button class="btn" id="dgaEg1">示例：高能放电</button>
+      <button class="btn" id="dgaEg2">示例：高温过热</button>
+      <button class="btn" id="dgaEg3">示例：气体正常</button>
+    </div>
+    <div id="dgaOut"></div>
+  </div>
+  <div class="card">
+    <h2>三比值编码表（知识库中的编码规则实体）</h2>
+    <div class="muted">下列"比值区间 → 编码"与"编码组合 → 故障类型"均由知识图谱中的实体与关系提供，推理机通过图查询完成判据匹配。</div>
+    <div class="grid g2" style="margin-top:10px">
+      <table id="tRatio"></table>
+      <table id="tCode"></table>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== 5 查询 ===================== -->
+<section id="v-query" class="view">
+  <div class="card">
+    <h2>多跳路径查询</h2>
+    <div class="row">
+      <label>起点实体</label><select id="qFrom"></select>
+      <label>关系序列（逗号分隔）</label><input id="qRels" value="存在缺陷,可能原因,处置措施" style="width:280px">
+      <label>跳数</label><input id="qMin" value="3" style="width:50px">..<input id="qMax" value="3" style="width:50px">
+      <button class="btn" id="qRun">查询</button>
+    </div>
+    <div id="qOut"></div>
+  </div>
+  <div class="card">
+    <h2>类 Cypher 语句 / 一句话查询</h2>
+    <div class="row">
+      <textarea id="qText">FIND * FROM 2号主变 VIA 存在缺陷,可能原因,处置措施 DEPTH 3..3</textarea>
+    </div>
+    <div class="row">
+      <button class="btn" id="qInterp">解释执行（路径查询语法）</button>
+      <button class="btn" id="qAsk">自然语言式问答</button>
+      <span class="muted">示例：102隔离开关有什么缺陷</span>
+    </div>
+    <div id="qOut2"></div>
+  </div>
+  <div class="card">
+    <h2>模式查询（变量化三元组，类 SPARQL）</h2>
+    <div class="row">
+      <input id="pWhere" value="?缺陷|可能原因|?原因;?原因|处置措施|?措施" style="width:520px">
+      <button class="btn" id="pRun">执行</button>
+      <span class="muted">格式：主语|关系|宾语，多组用 ; 分隔，? 开头为变量</span>
+    </div>
+    <div id="pOut"></div>
+  </div>
+</section>
+
+<!-- ===================== 6 评价 ===================== -->
+<section id="v-eval" class="view">
+  <div class="card">
+    <h2>测试环境与总体指标</h2>
+    <div class="grid g4" id="evalKpi"></div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h2>缺陷诊断用例（10 条标注用例）</h2><table id="tDevCase"></table></div>
+    <div class="card"><h2>DGA 三比值用例（5 条）</h2><table id="tDgaCase"></table></div>
+  </div>
+  <div class="card"><h2>查询与推理耗时对比</h2><table id="tCost"></table></div>
+  <div class="card"><h2>路径查询性能</h2><table id="tPath"></table></div>
+</section>
+
+<!-- ===================== 7 规则 ===================== -->
+<section id="v-rules" class="view">
+  <div class="card">
+    <h2>产生式规则库（IF 条件 THEN 动作，可追溯）</h2>
+    <div class="muted" id="ruleStat"></div>
+    <table id="tRules"></table>
+  </div>
+  <div class="card">
+    <h2>RDF 三元组视图（与属性图等价的知识表示，含 RDFS 公理物化）</h2>
+    <div class="muted" id="rdfStat"></div>
+    <pre id="rdfPre"></pre>
+  </div>
+</section>
+
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     data-pptx-page-role="content"
+     font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect id="p09-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FAFAF8"/>
+
+  <g id="p09-header" data-pptx-bounds="64 96 1152 92">
+    <text x="64" y="136" font-size="40" fill="#14181C">增益来自学习仿射与 PAU，不来自白化</text>
+    <text x="64" y="178" font-size="24" fill="#5A6067">9 行消融，每行都在同一批测试 episode 上做配对检验。</text>
+  </g>
+
+  <g id="p09-figure" data-pptx-bounds="64 212 824 420">
+    <image href="../images/F2_ablation.png" x="64" y="216" width="824" height="406" preserveAspectRatio="xMidYMid meet"/>
+  </g>
+
+  <g id="p09-notes" data-pptx-bounds="920 212 296 400">
+    <text x="920" y="248" font-size="18" fill="#0E6E6E" letter-spacing="1">关键读法</text>
+    <line x1="920" y1="262" x2="1216" y2="262" stroke="#D5D5CE" stroke-width="1"/>
+    <text x="920" y="300" font-size="18" fill="#14181C">support-BN 只 +0.06，<tspan x="920" dy="24">p=0.46 不显著</tspan></text>
+    <text x="920" y="376" font-size="18" fill="#B4341F">合并协方差 −1.49</text>
+    <text x="920" y="404" font-size="18" fill="#B4341F">完整方案仍是最高</text>
+    <text x="920" y="460" font-size="18" fill="#0E6E6E">PAU 让 1-shot +1.48</text>
+    <text x="920" y="488" font-size="18" fill="#5A6067">5-shot 只 +0.19</text>
+  </g>
+
+  <g id="p09-foot" data-pptx-bounds="64 640 1152 44">
+    <line x1="64" y1="640" x2="1216" y2="640" stroke="#D5D5CE" stroke-width="1"/>
+    <text x="64" y="672" font-size="15" fill="#5A6067">白化三行在 1,000 episodes 上评估，配对检验对基线做同长度截取</text>
+    <text x="1216" y="672" font-size="15" fill="#5A6067" text-anchor="end">09</text>
+  </g>
+</svg>

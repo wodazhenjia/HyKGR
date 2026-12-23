@@ -1,0 +1,8 @@
+# 主实验（报告三）与 4.3 节校准脚本
+numpy>=1.24
+matplotlib>=3.7
+
+# 报告一：Node.js 内置模块，无需 npm 依赖
+# 报告二：见 src/netrisk-crhf/README.md（numpy / matplotlib）
+# 报告四：见 src/fewshot-calibration/requirements.txt（PyTorch CPU / onnxruntime）
+# 报告五：实验方案与试点文档，无完整训练代码

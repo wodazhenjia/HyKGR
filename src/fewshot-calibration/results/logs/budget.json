@@ -1,0 +1,22 @@
+{
+  "threads": 16,
+  "torch": "2.15.0+cpu",
+  "train_step_75img_bf16_s": 0.771,
+  "train_step_32img_fp32_s": 0.651,
+  "params": 2034656,
+  "infer_img_s_bf16": 476.7,
+  "infer_img_s_fp32": 270.7,
+  "b0_step_64img_bf16_s": 0.699,
+  "maml_episode_s": 0.293,
+  "fallback_tier": "L0",
+  "widths": [
+    32,
+    80,
+    160,
+    320
+  ],
+  "n_episodes": 1200,
+  "b0_batches_fit": 927,
+  "maml_steps_fit": 3686,
+  "cache_seconds_60k": 125.9
+}

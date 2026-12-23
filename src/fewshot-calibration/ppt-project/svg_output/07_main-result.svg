@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     data-pptx-page-role="content"
+     font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect id="p07-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FAFAF8"/>
+
+  <g id="p07-header" data-pptx-bounds="64 96 1152 92">
+    <text x="64" y="136" font-size="40" fill="#14181C">完整方案把 5-shot 从 47.20% 抬到 49.25%</text>
+    <text x="64" y="178" font-size="24" fill="#5A6067">五种方法，同一批 2,000 个测试 episode，同一条 manifest。</text>
+  </g>
+
+  <g id="p07-figure" data-pptx-bounds="64 210 660 380">
+    <image href="../images/F1_main.png" x="64" y="214" width="660" height="353" preserveAspectRatio="xMidYMid meet"/>
+  </g>
+
+  <g id="p07-gain" data-pptx-bounds="760 210 456 200">
+    <text x="760" y="288" font-size="56" font-family="Consolas, Microsoft YaHei, monospace" fill="#0E6E6E">+2.05</text>
+    <text x="932" y="288" font-size="18" fill="#0E6E6E">pt</text>
+    <text x="760" y="330" font-size="18" fill="#5A6067">相对 ProtoNet 47.20% → 49.25%</text>
+  </g>
+
+  <g id="p07-stats" data-pptx-bounds="760 420 456 180">
+    <line x1="760" y1="424" x2="1216" y2="424" stroke="#D5D5CE" stroke-width="1"/>
+    <text x="760" y="462" font-size="18" fill="#14181C">95% 置信区间　[48.85, 49.62]<tspan x="760" dy="36">配对 bootstrap　p &lt; 0.001</tspan><tspan x="760" dy="36">ECE　0.138（基线 0.038）</tspan></text>
+  </g>
+
+  <g id="p07-foot" data-pptx-bounds="64 640 1152 44">
+    <line x1="64" y1="640" x2="1216" y2="640" stroke="#D5D5CE" stroke-width="1"/>
+    <text x="64" y="672" font-size="15" fill="#5A6067">B0 为普通 ResNet 基线；MAML 为 FOMAML，仅 800 episodes 子集</text>
+    <text x="1216" y="672" font-size="15" fill="#5A6067" text-anchor="end">07</text>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="content" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect id="p12-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FAFAF8" />
+
+  <g id="p12-header" data-pptx-bounds="64 96 1152 92">
+    <text x="64" y="136" font-size="40" fill="#14181C">静态 INT8 快 2.6 倍，精度只掉 0.03 个点</text>
+    <text x="64" y="178" font-size="24" fill="#5A6067">ONNX Runtime、单线程、静态 QDQ 量化——模拟端侧，不是真机。</text>
+  </g>
+
+  <g id="p12-lat" data-pptx-bounds="64 220 520 110">
+    <text x="64" y="242" font-size="15" fill="#5A6067" letter-spacing="1">单张延迟 p50</text>
+    <text x="64" y="292" font-size="24" font-family="Consolas, Microsoft YaHei, monospace" fill="#23282D">9.18 ms → 3.55 ms</text>
+    <text x="468" y="292" font-size="18" fill="#0E6E6E">2.6×</text>
+  </g>
+
+  <g id="p12-size" data-pptx-bounds="64 340 520 110">
+    <line x1="64" y1="340" x2="584" y2="340" stroke="#D5D5CE" stroke-width="1" />
+    <text x="64" y="368" font-size="15" fill="#5A6067" letter-spacing="1">模型体积</text>
+    <text x="64" y="418" font-size="24" font-family="Consolas, Microsoft YaHei, monospace" fill="#23282D">8.20 MB → 2.14 MB</text>
+    <text x="468" y="418" font-size="18" fill="#0E6E6E">3.8×</text>
+  </g>
+
+  <g id="p12-acc" data-pptx-bounds="64 460 520 110">
+    <line x1="64" y1="460" x2="584" y2="460" stroke="#D5D5CE" stroke-width="1" />
+    <text x="64" y="488" font-size="15" fill="#5A6067" letter-spacing="1">5-shot 精度</text>
+    <text x="64" y="538" font-size="24" font-family="Consolas, Microsoft YaHei, monospace" fill="#23282D">45.06% → 45.03%</text>
+    <text x="468" y="538" font-size="18" fill="#0E6E6E">Δ 0.03</text>
+  </g>
+
+  <g id="p12-figure" data-pptx-bounds="616 220 600 378">
+    <image href="../images/F6_edge.png" x="616" y="224" width="600" height="377" preserveAspectRatio="xMidYMid meet" />
+  </g>
+
+  <g id="p12-trap" data-pptx-bounds="616 606 600 40">
+    <text x="616" y="634" font-size="18" fill="#B4341F">反例：动态量化 210.87 ms，反而慢 23 倍</text>
+  </g>
+
+  <g id="p12-foot" data-pptx-bounds="64 656 1152 44" fill="#5A6067" font-size="15">
+    <text x="64" y="686">真机的内存带宽、NEON 路径与功耗与模拟不同，不宣称实测功耗</text>
+    <text x="1216" y="686" text-anchor="end">12</text>
+  </g>
+</svg>

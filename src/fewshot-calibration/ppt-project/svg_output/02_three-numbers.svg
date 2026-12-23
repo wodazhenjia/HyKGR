@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     data-pptx-page-role="content"
+     font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect id="p02-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FAFAF8"/>
+
+  <g id="p02-header" data-pptx-bounds="64 96 1152 132">
+    <text x="64" y="140" font-size="40" fill="#14181C">三个数字说完全文</text>
+    <text x="64" y="196" font-size="30" fill="#5A6067">正、负、零，分别对应主结果、协方差白化与 INT8 量化</text>
+    <line x1="64" y1="220" x2="1216" y2="220" stroke="#D5D5CE" stroke-width="1"/>
+  </g>
+
+  <g id="p02-col-gain" data-pptx-bounds="64 260 320 316">
+    <text x="64" y="372" font-size="56" font-family="Consolas, Microsoft YaHei, monospace" fill="#0E6E6E">+2.05</text>
+    <text x="248" y="372" font-size="18" fill="#0E6E6E">pt</text>
+    <text x="64" y="424" font-size="18" fill="#14181C">完整方案 vs ProtoNet</text>
+    <text x="64" y="474" font-size="24" fill="#23282D">5-shot 49.25%<tspan x="64" dy="36">配对检验 p&lt;0.001</tspan></text>
+  </g>
+
+  <g id="p02-col-negative" data-pptx-bounds="480 260 320 316">
+    <text x="480" y="372" font-size="56" font-family="Consolas, Microsoft YaHei, monospace" fill="#B4341F">−7.35</text>
+    <text x="664" y="372" font-size="18" fill="#B4341F">pt</text>
+    <text x="480" y="424" font-size="18" fill="#14181C">逐类协方差白化</text>
+    <text x="480" y="474" font-size="24" fill="#23282D">相对基线 47.20%<tspan x="480" dy="36">K=5 时估计失效</tspan></text>
+  </g>
+
+  <g id="p02-col-zero" data-pptx-bounds="896 260 320 316">
+    <text x="896" y="372" font-size="56" font-family="Consolas, Microsoft YaHei, monospace" fill="#14181C">0.03</text>
+    <text x="1080" y="372" font-size="18" fill="#14181C">pt</text>
+    <text x="896" y="424" font-size="18" fill="#14181C">INT8 静态量化 vs FP32</text>
+    <text x="896" y="474" font-size="24" fill="#23282D">精度几乎不动<tspan x="896" dy="36">延迟降到 3.55 ms</tspan></text>
+  </g>
+
+  <g id="p02-takeaway" data-pptx-bounds="64 578 1152 48">
+    <text x="64" y="612" font-size="30" fill="#14181C">后面 11 页，都在解释这三个数字从哪来、边界在哪。</text>
+  </g>
+
+  <g id="p02-foot" data-pptx-bounds="64 636 1152 44">
+    <line x1="64" y1="640" x2="1216" y2="640" stroke="#D5D5CE" stroke-width="1"/>
+    <text x="64" y="670" font-size="15" fill="#5A6067">全部数字来自实验报告 5-way 5-shot，2,000 测试 episodes</text>
+    <text x="1216" y="670" font-size="15" fill="#5A6067" text-anchor="end">02</text>
+  </g>
+</svg>

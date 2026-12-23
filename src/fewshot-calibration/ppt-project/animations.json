@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "defaults": {
+    "transition": {
+      "effect": "fade",
+      "duration": 0.4
+    },
+    "animation": {
+      "effect": "entrance_fade",
+      "duration": 0.45,
+      "stagger": 0.22,
+      "trigger": "after-previous"
+    }
+  },
+  "slides": {
+    "01_cover": {
+      "animation": {
+        "effect": "entrance_fade",
+        "duration": 0.6,
+        "stagger": 0.35,
+        "trigger": "after-previous"
+      },
+      "groups": {
+        "cover-field": {},
+        "cover-kicker": {},
+        "cover-title": {},
+        "cover-foot": {}
+      }
+    },
+    "07_main-result": {
+      "animation": {
+        "effect": "entrance_fade",
+        "duration": 0.5,
+        "stagger": 0.3,
+        "trigger": "after-previous"
+      },
+      "groups": {
+        "p07-header": {},
+        "p07-figure": {},
+        "p07-gain": {},
+        "p07-stats": {},
+        "p07-foot": {}
+      }
+    },
+    "10_whitening-failure": {
+      "animation": {
+        "effect": "entrance_fade",
+        "duration": 0.5,
+        "stagger": 0.18,
+        "trigger": "after-previous"
+      },
+      "groups": {
+        "p10-header": {},
+        "p10-table": {},
+        "p10-rho": {},
+        "p10-foot": {}
+      }
+    },
+    "13_conclusion": {
+      "animation": {
+        "effect": "entrance_fade",
+        "duration": 0.5,
+        "stagger": 0.28,
+        "trigger": "after-previous"
+      },
+      "groups": {
+        "p13-header": {},
+        "p13-one": {},
+        "p13-two": {},
+        "p13-three": {},
+        "p13-limit": {},
+        "p13-foot": {}
+      }
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "train_5way_5shot": {
+    "path": "C:\\Users\\LSY\\Desktop\\人工智能\\人工智能汇报4\\data\\episodes\\train_5way_5shot.npz",
+    "split": "train",
+    "n_way": 5,
+    "k_shot": 5,
+    "q_query": 10,
+    "n_episodes": 5000,
+    "seed": 999,
+    "shape": [
+      5000,
+      5,
+      5
+    ]
+  },
+  "val_5way_5shot": {
+    "path": "C:\\Users\\LSY\\Desktop\\人工智能\\人工智能汇报4\\data\\episodes\\val_5way_5shot.npz",
+    "split": "val",
+    "n_way": 5,
+    "k_shot": 5,
+    "q_query": 10,
+    "n_episodes": 1000,
+    "seed": 777,
+    "shape": [
+      1000,
+      5,
+      5
+    ]
+  },
+  "val_5way_1shot": {
+    "path": "C:\\Users\\LSY\\Desktop\\人工智能\\人工智能汇报4\\data\\episodes\\val_5way_1shot.npz",
+    "split": "val",
+    "n_way": 5,
+    "k_shot": 1,
+    "q_query": 10,
+    "n_episodes": 500,
+    "seed": 778,
+    "shape": [
+      500,
+      5,
+      1
+    ]
+  },
+  "test_5way_5shot": {
+    "path": "C:\\Users\\LSY\\Desktop\\人工智能\\人工智能汇报4\\data\\episodes\\test_5way_5shot.npz",
+    "split": "test",
+    "n_way": 5,
+    "k_shot": 5,
+    "q_query": 15,
+    "n_episodes": 2000,
+    "seed": 2026,
+    "shape": [
+      2000,
+      5,
+      5
+    ]
+  },
+  "test_5way_1shot": {
+    "path": "C:\\Users\\LSY\\Desktop\\人工智能\\人工智能汇报4\\data\\episodes\\test_5way_1shot.npz",
+    "split": "test",
+    "n_way": 5,
+    "k_shot": 1,
+    "q_query": 15,
+    "n_episodes": 2000,
+    "seed": 2027,
+    "shape": [
+      2000,
+      5,
+      1
+    ]
+  }
+}

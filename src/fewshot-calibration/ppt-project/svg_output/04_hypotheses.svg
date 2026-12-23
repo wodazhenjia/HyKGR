@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720"
+     data-pptx-page-role="content"
+     font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect id="p04-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FAFAF8"/>
+
+  <g id="p04-header" data-pptx-bounds="64 96 1152 104">
+    <text x="64" y="140" font-size="40" fill="#14181C">三条假设，各自带一个可证伪的预测</text>
+    <text x="64" y="186" font-size="24" fill="#5A6067">把“漂移”拆成可测量的三条机制，才能在实验里判定对错。</text>
+  </g>
+
+  <g id="p04-h1" data-pptx-bounds="64 244 320 372">
+    <rect x="64" y="244" width="320" height="4" fill="#0E6E6E"/>
+    <text x="64" y="304" font-size="40" font-family="Consolas, Microsoft YaHei, monospace" fill="#0E6E6E">H1</text>
+    <text x="64" y="356" font-size="24" fill="#14181C">训练集统计量与<tspan x="64" dy="36">support 统计量失配</tspan></text>
+    <text x="64" y="452" font-size="15" fill="#5A6067" letter-spacing="1">可检验预测</text>
+    <text x="64" y="492" font-size="24" fill="#23282D">只做 support 标准化，<tspan x="64" dy="36">就应拿到大部分增益</tspan></text>
+  </g>
+
+  <g id="p04-h2" data-pptx-bounds="480 244 320 372">
+    <rect x="480" y="244" width="320" height="4" fill="#B4341F"/>
+    <text x="480" y="304" font-size="40" font-family="Consolas, Microsoft YaHei, monospace" fill="#B4341F">H2</text>
+    <text x="480" y="356" font-size="24" fill="#14181C">类内方差<tspan x="480" dy="36">强各向异性</tspan></text>
+    <text x="480" y="452" font-size="15" fill="#5A6067" letter-spacing="1">可检验预测</text>
+    <text x="480" y="492" font-size="24" fill="#23282D">协方差白化，<tspan x="480" dy="36">应带来可观增益</tspan></text>
+  </g>
+
+  <g id="p04-h3" data-pptx-bounds="896 244 320 372">
+    <rect x="896" y="244" width="320" height="4" fill="#0E6E6E"/>
+    <text x="896" y="304" font-size="40" font-family="Consolas, Microsoft YaHei, monospace" fill="#0E6E6E">H3</text>
+    <text x="896" y="356" font-size="24" fill="#14181C">support 与 query<tspan x="896" dy="36">二阶统计漂移</tspan></text>
+    <text x="896" y="452" font-size="15" fill="#5A6067" letter-spacing="1">可检验预测</text>
+    <text x="896" y="492" font-size="24" fill="#23282D">1-shot 的原型更新<tspan x="896" dy="36">增益应大于 5-shot</tspan></text>
+  </g>
+
+  <g id="p04-foot" data-pptx-bounds="64 640 1152 44">
+    <line x1="64" y1="640" x2="1216" y2="640" stroke="#D5D5CE" stroke-width="1"/>
+    <text x="64" y="672" font-size="15" fill="#5A6067">三条假设的判定结果分别在 P07、P09、P11</text>
+    <text x="1216" y="672" font-size="15" fill="#5A6067" text-anchor="end">04</text>
+  </g>
+</svg>

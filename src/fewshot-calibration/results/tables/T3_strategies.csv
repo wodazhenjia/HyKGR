@@ -1,0 +1,10 @@
+﻿校准策略,5shot Acc(%),ECE
+none,47.20,0.038
+support_bn,47.26,0.361
+diag,47.54,0.313
+pooled_cov_rho0.5,45.65,0.254
+pooled_cov_rho0.9,47.18,0.281
+per_class_cov,39.85,0.601
+coral_head,48.47,0.020
+whiten_pau,42.72,0.371
+ours_fcpn,49.25,0.138

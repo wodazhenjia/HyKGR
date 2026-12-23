@@ -1,0 +1,27 @@
+﻿超参,取值,val 5way-5shot Acc(%)
+rho(协方差收缩),0.3,43.45
+rho(协方差收缩),0.5,44.39
+rho(协方差收缩),0.7,45.20
+rho(协方差收缩),0.9,46.04
+rho(协方差收缩),1.0,46.21
+lambda1(CORAL),0.0,47.12
+lambda1(CORAL),0.1,47.12
+lambda1(CORAL),0.3,47.14
+PAU(T/tau/gate),T3_tau0.1_gate0,47.70
+PAU(T/tau/gate),T3_tau0.1_gate1,47.31
+PAU(T/tau/gate),T3_tau0.2_gate0,48.11
+PAU(T/tau/gate),T3_tau0.2_gate1,47.15
+PAU(T/tau/gate),T3_tau0.5_gate0,48.11
+PAU(T/tau/gate),T3_tau0.5_gate1,47.14
+PAU(T/tau/gate),T5_tau0.1_gate0,47.63
+PAU(T/tau/gate),T5_tau0.1_gate1,47.31
+PAU(T/tau/gate),T5_tau0.2_gate0,48.11
+PAU(T/tau/gate),T5_tau0.2_gate1,47.15
+PAU(T/tau/gate),T5_tau0.5_gate0,48.10
+PAU(T/tau/gate),T5_tau0.5_gate1,47.14
+PAU(T/tau/gate),T10_tau0.1_gate0,47.59
+PAU(T/tau/gate),T10_tau0.1_gate1,47.30
+PAU(T/tau/gate),T10_tau0.2_gate0,48.14
+PAU(T/tau/gate),T10_tau0.2_gate1,47.15
+PAU(T/tau/gate),T10_tau0.5_gate0,48.10
+PAU(T/tau/gate),T10_tau0.5_gate1,47.14

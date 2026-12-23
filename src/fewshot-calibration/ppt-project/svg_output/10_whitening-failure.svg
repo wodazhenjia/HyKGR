@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="content" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect id="p10-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FAFAF8" />
+
+  <g id="p10-header" data-pptx-bounds="64 96 1152 100">
+    <text x="64" y="136" font-size="40" fill="#14181C">协方差白化在 K=5 下必然失效</text>
+    <text x="64" y="180" font-size="24" fill="#5A6067">320 维特征、25 个支撑样本：类内协方差至多秩 4，收缩也救不回来。</text>
+  </g>
+
+  <g id="p10-table" data-pptx-bounds="64 216 1152 340">
+    <rect x="64" y="216" width="1152" height="40" fill="#E9E9E3" />
+    <text x="88" y="243" font-size="18" fill="#5A6067" font-weight="bold">校准策略</text>
+    <text x="700" y="243" font-size="18" fill="#5A6067" font-weight="bold" text-anchor="end">5-shot (%)</text>
+    <text x="880" y="243" font-size="18" fill="#5A6067" font-weight="bold" text-anchor="end">ECE</text>
+    <text x="920" y="243" font-size="18" fill="#5A6067" font-weight="bold">备注</text>
+
+    <text x="88" y="286" font-size="24" fill="#23282D">无校准（ProtoNet）</text>
+    <text x="700" y="286" font-size="24" font-family="Consolas, Microsoft YaHei, monospace" fill="#23282D" text-anchor="end">47.20</text>
+    <text x="880" y="286" font-size="24" font-family="Consolas, Microsoft YaHei, monospace" fill="#23282D" text-anchor="end">0.038</text>
+    <text x="920" y="286" font-size="18" fill="#5A6067">基线</text>
+    <line x1="64" y1="300" x2="1216" y2="300" stroke="#D5D5CE" stroke-width="1" />
+
+    <text x="88" y="332" font-size="24" fill="#23282D">support-BN</text>
+    <text x="700" y="332" font-size="24" font-family="Consolas, Microsoft YaHei, monospace" fill="#23282D" text-anchor="end">47.26</text>
+    <text x="880" y="332" font-size="24" font-family="Consolas, Microsoft YaHei, monospace" fill="#23282D" text-anchor="end">0.361</text>
+    <text x="920" y="332" font-size="18" fill="#5A6067">仅一阶统计量</text>
+    <line x1="64" y1="346" x2="1216" y2="346" stroke="#D5D5CE" stroke-width="1" />
+
+    <text x="88" y="378" font-size="24" fill="#23282D">对角白化</text>
+    <text x="700" y="378" font-size="24" font-family="Consolas, Microsoft YaHei, monospace" fill="#23282D" text-anchor="end">47.54</text>
+    <text x="880" y="378" font-size="24" font-family="Consolas, Microsoft YaHei, monospace" fill="#23282D" text-anchor="end">0.313</text>
+    <text x="920" y="378" font-size="18" fill="#5A6067">逐维缩放</text>
+    <line x1="64" y1="392" x2="1216" y2="392" stroke="#D5D5CE" stroke-width="1" />
+
+    <text x="88" y="424" font-size="24" fill="#23282D">合并协方差（ρ=0.5）</text>
+    <text x="700" y="424" font-size="24" font-family="Consolas, Microsoft YaHei, monospace" fill="#B4341F" text-anchor="end">45.67</text>
+    <text x="880" y="424" font-size="24" font-family="Consolas, Microsoft YaHei, monospace" fill="#23282D" text-anchor="end">0.255</text>
+    <text x="920" y="424" font-size="18" fill="#5A6067">设计变体</text>
+    <line x1="64" y1="438" x2="1216" y2="438" stroke="#D5D5CE" stroke-width="1" />
+
+    <text x="88" y="470" font-size="24" fill="#23282D">逐类协方差</text>
+    <text x="700" y="470" font-size="24" font-family="Consolas, Microsoft YaHei, monospace" fill="#B4341F" text-anchor="end">39.85</text>
+    <text x="880" y="470" font-size="24" font-family="Consolas, Microsoft YaHei, monospace" fill="#23282D" text-anchor="end">0.369</text>
+    <text x="920" y="470" font-size="18" fill="#B4341F">预测中的反例</text>
+    <line x1="64" y1="484" x2="1216" y2="484" stroke="#D5D5CE" stroke-width="1" />
+
+    <rect x="64" y="484" width="1152" height="52" fill="#FFFFFF" />
+    <rect x="64" y="484" width="4" height="52" fill="#0E6E6E" />
+    <text x="88" y="516" font-size="24" fill="#14181C" font-weight="bold">FCPN（本方案）</text>
+    <text x="700" y="516" font-size="24" font-family="Consolas, Microsoft YaHei, monospace" fill="#0E6E6E" font-weight="bold" text-anchor="end">49.25</text>
+    <text x="880" y="516" font-size="24" font-family="Consolas, Microsoft YaHei, monospace" fill="#23282D" text-anchor="end">0.138</text>
+    <text x="920" y="516" font-size="18" fill="#0E6E6E">最高</text>
+  </g>
+
+  <g id="p10-rho" data-pptx-bounds="64 580 1152 60">
+    <text x="64" y="616" font-size="24" fill="#23282D">ρ 由 0.3 升到 1.0（逐渐不白化）：验证集 43.45% → 46.21%，单调回升。</text>
+  </g>
+
+  <g id="p10-foot" data-pptx-bounds="64 656 1152 44" fill="#5A6067" font-size="15">
+    <text x="64" y="686">“最好的白化就是不白化”——这不是实现问题，是估计问题</text>
+    <text x="1216" y="686" text-anchor="end">10</text>
+  </g>
+</svg>

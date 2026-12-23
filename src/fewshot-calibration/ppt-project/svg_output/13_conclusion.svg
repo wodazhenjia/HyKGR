@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" data-pptx-page-role="ending" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect id="p13-bg" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#FAFAF8" />
+  <rect id="p13-field" data-pptx-role="decoration" x="0" y="0" width="1280" height="12" fill="#14181C" />
+
+  <g id="p13-header" data-pptx-bounds="64 96 1152 112">
+    <text x="64" y="152" font-size="40" fill="#14181C">三条能直接用的工程建议</text>
+    <text x="64" y="196" font-size="24" fill="#5A6067">把这次实验的结论，压缩成下一次项目里的默认动作。</text>
+  </g>
+
+  <g id="p13-one" data-pptx-bounds="64 260 1152 96">
+    <text x="64" y="306" font-size="40" font-family="Consolas, Microsoft YaHei, monospace" fill="#0E6E6E">01</text>
+    <text x="148" y="292" font-size="30" fill="#14181C">先把嵌入训好，再考虑复杂元学习</text>
+    <text x="148" y="326" font-size="18" fill="#5A6067">普通 ResNet + 最近原型就有 48.43%，比 ProtoNet 高 1.23 个点</text>
+    <line x1="64" y1="344" x2="1216" y2="344" stroke="#D5D5CE" stroke-width="1" />
+  </g>
+
+  <g id="p13-two" data-pptx-bounds="64 356 1152 96">
+    <text x="64" y="402" font-size="40" font-family="Consolas, Microsoft YaHei, monospace" fill="#0E6E6E">02</text>
+    <text x="148" y="388" font-size="30" fill="#14181C">测试期只做均值方差校准与原型更新</text>
+    <text x="148" y="422" font-size="18" fill="#5A6067">不要在 5 个样本上估协方差：逐类协方差会掉 7.35 个点</text>
+    <line x1="64" y1="440" x2="1216" y2="440" stroke="#D5D5CE" stroke-width="1" />
+  </g>
+
+  <g id="p13-three" data-pptx-bounds="64 452 1152 96">
+    <text x="64" y="498" font-size="40" font-family="Consolas, Microsoft YaHei, monospace" fill="#0E6E6E">03</text>
+    <text x="148" y="484" font-size="30" fill="#14181C">端侧优先静态 QDQ 量化</text>
+    <text x="148" y="518" font-size="18" fill="#5A6067">2.6 倍加速、精度掉 0.03 个点；动态量化反而慢 23 倍</text>
+    <line x1="64" y1="536" x2="1216" y2="536" stroke="#D5D5CE" stroke-width="1" />
+  </g>
+
+  <g id="p13-limit" data-pptx-bounds="64 570 1152 70">
+    <text x="64" y="606" font-size="18" fill="#5A6067">局限：单种子、端侧为模拟、单数据集；后续把训练扩到 10k episodes 并做跨域验证。</text>
+  </g>
+
+  <g id="p13-foot" data-pptx-bounds="64 656 1152 44" fill="#5A6067" font-size="15">
+    <text x="64" y="686">人工智能汇报4 · 小样本特征校准</text>
+    <text x="1216" y="686" text-anchor="end">13</text>
+  </g>
+</svg>
